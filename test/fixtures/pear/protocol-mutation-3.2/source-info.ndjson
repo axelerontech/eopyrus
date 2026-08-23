@@ -1,0 +1,4 @@
+{"cmd":"info","tag":"retrieving","data":{"z32":"555555555555555555555555555555555555555555555555555y","onlyShowKey":false}}
+{"cmd":"info","tag":"keys","data":{"project":"555555555555555555555555555555555555555555555555555y","content":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy","discovery":"111111111111111111111111111111111111111111111111111y"}}
+{"cmd":"info","tag":"info","data":{"link":"pear://555555555555555555555555555555555555555555555555555y","verlink":"pear://0.3.555555555555555555555555555555555555555555555555555y","name":"pyrus-integration-fixture","version":"1.0.0","length":3,"byteLength":347,"blobs":{"length":4,"fork":0,"byteLength":122},"fork":0}}
+{"cmd":"info","tag":"final","data":{"success":true}}

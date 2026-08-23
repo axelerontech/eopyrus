@@ -1,0 +1,6 @@
+{"cmd":"changelog","tag":"retrieving","data":{"z32":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","onlyShowKey":false}}
+{"cmd":"changelog","tag":"keys","data":{"project":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","content":"oooooooooooooooooooooooooooooooooooooooooooooooooooy","discovery":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzy"}}
+{"cmd":"changelog","tag":"info","data":{"link":"pear://0.42.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","verlink":"pear://0.42.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","name":"example-app","version":"1.2.3","productName":"Example App","upgrade":"pear://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","length":42,"byteLength":16384,"blobs":{"length":64,"fork":0,"byteLength":8589934592},"fork":0}}
+{"cmd":"changelog","tag":"multisig","data":{"quorum":3,"publicKeys":["pppppppppppppppppppppppppppppppppppppppppppppppppppy","dddddddddddddddddddddddddddddddddddddddddddddddddddy","jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjy","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrry","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay"],"only":false}}
+{"cmd":"changelog","tag":"changelog","data":{"version":null,"changelog":"[ No Changelog ]","index":0,"max":10}}
+{"cmd":"changelog","tag":"final","data":{"success":true}}

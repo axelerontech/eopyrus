@@ -1,0 +1,4 @@
+{"cmd":"provision","tag":"provisioning","data":{"current":1,"total":2}}
+{"cmd":"provision","tag":"progress","data":{"current":2,"total":2}}
+{"cmd":"provision","tag":"provisioned","data":{"link":"pear://target"}}
+{"cmd":"provision","tag":"final","data":{"success":true}}

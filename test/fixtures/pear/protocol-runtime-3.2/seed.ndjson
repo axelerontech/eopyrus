@@ -1,0 +1,9 @@
+{"cmd":"seed","tag":"seeding","data":{"key":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","link":"pear://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby"}}
+{"cmd":"seed","tag":"peer-add","data":"fffffffffffffffffffffffffffffffffffffffffffffffffffy"}
+{"cmd":"seed","tag":"peer-add","data":"888888888888888888888888888888888888888888888888888y"}
+{"cmd":"seed","tag":"peer-add","data":"cccccccccccccccccccccccccccccccccccccccccccccccccccy"}
+{"cmd":"seed","tag":"announced"}
+{"cmd":"seed","tag":"key","data":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby"}
+{"cmd":"seed","tag":"peer-add","data":"444444444444444444444444444444444444444444444444444y"}
+{"cmd":"seed","tag":"stats","data":{"firewalled":true,"peers":4,"driveKey":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","driveLength":42,"semver":"1.2.3","discoveryKey":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzy","contentKey":"oooooooooooooooooooooooooooooooooooooooooooooooooooy","whoami":"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiy","upload":{"totalBytes":0,"totalBlocks":0,"speed":0},"download":{"totalBytes":16384,"totalBlocks":16,"speed":4104.5},"natType":"Consistent","connections":4}}
+{"cmd":"seed","tag":"stats","data":{"firewalled":true,"peers":4,"driveKey":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","driveLength":42,"semver":"1.2.3","discoveryKey":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzy","contentKey":"oooooooooooooooooooooooooooooooooooooooooooooooooooy","whoami":"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiy","upload":{"totalBytes":0,"totalBlocks":0,"speed":0},"download":{"totalBytes":24576,"totalBlocks":24,"speed":6156.5},"natType":"Consistent","connections":4}}

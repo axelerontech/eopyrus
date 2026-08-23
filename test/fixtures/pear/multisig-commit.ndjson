@@ -1,0 +1,3 @@
+{"cmd":"multisig","tag":"commit","data":{"blocks":1}}
+{"cmd":"multisig","tag":"committed","data":{"link":"pear://production"}}
+{"cmd":"multisig","tag":"final","data":{"success":true}}

@@ -1,0 +1,4 @@
+{"cmd":"stage","tag":"file","data":{"path":"added.js","action":"add","bytes":10}}
+{"cmd":"stage","tag":"file","data":{"path":"changed.js","action":"change","bytes":20}}
+{"cmd":"stage","tag":"file","data":{"path":"deleted.js","action":"delete","bytes":0}}
+{"cmd":"stage","tag":"final","data":{"success":true}}

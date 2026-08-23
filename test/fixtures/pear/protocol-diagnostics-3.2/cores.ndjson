@@ -1,0 +1,9 @@
+{"cmd":"cores","tag":"core","data":{"link":"pear://kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkky","writable":true,"length":3}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://oooooooooooooooooooooooooooooooooooooooooooooooooooy","writable":false,"length":64}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://sssssssssssssssssssssssssssssssssssssssssssssssssssy","writable":false,"length":37}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://555555555555555555555555555555555555555555555555555y","writable":true,"length":3}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","writable":false,"length":42}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy","writable":true,"length":4}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuy","writable":true,"length":2}}
+{"cmd":"cores","tag":"core","data":{"link":"pear://mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmy","writable":false,"length":12}}
+{"cmd":"cores","tag":"final","data":{"success":true,"count":8,"writable":4}}

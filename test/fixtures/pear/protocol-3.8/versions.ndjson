@@ -1,0 +1,4 @@
+{"cmd":"versions","tag":"platform","data":{"checkout":{"key":"pear://smw4thqaqed9iq6bae7a9cxd4fesruixgkafe38jny33ahs33igy","version":"3.8.0","fork":0,"length":100}}}
+{"cmd":"versions","tag":"runtimes","data":{"pear":"3.8.0","bare":"1.37.1"}}
+{"cmd":"versions","tag":"libraries","data":{"uv":"1.53.0","v8":"15.7.112.12"}}
+{"cmd":"versions","tag":"modules","data":{"blind-peer":"^3.12.6","blind-relay":"^1.6.1","corestore":"^7.2.1","hyper-multisig":"^2.0.0","hyperdrive":"^13.1.1","hyperswarm":"^4.11.1","pear-build":"^1.3.1","pear-install":"^2.0.0"}}

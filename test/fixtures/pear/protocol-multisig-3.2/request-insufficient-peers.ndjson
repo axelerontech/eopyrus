@@ -1,0 +1,3 @@
+{"cmd":"multisig","tag":"getting-src-blobs"}
+{"cmd":"multisig","tag":"verify-db-requestable-start"}
+{"cmd":"multisig","tag":"error","data":{"success":false,"code":"ERR_OPERATION_FAILED: MultisigError: SOURCE_CORE_INSUFFICIENT_PEERS: Source core is not well seeded (0/2 peers)\n    at verifyCore (bare:/fixture/verify.js:10:5)\n    at async runRequest (bare:/fixture/request.js:20:3)","message":"ERR_OPERATION_FAILED: MultisigError: SOURCE_CORE_INSUFFICIENT_PEERS: Source core is not well seeded (0/2 peers)\n    at verifyCore (bare:/fixture/verify.js:10:5)\n    at async runRequest (bare:/fixture/request.js:20:3)"}}

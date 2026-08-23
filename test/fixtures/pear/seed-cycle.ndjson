@@ -1,0 +1,5 @@
+{"cmd":"seed","tag":"seeding","data":{"link":"pear://example"}}
+{"cmd":"seed","tag":"peer-join","data":{"peer":"peer-a"}}
+{"cmd":"seed","tag":"peer-sync","data":{"peer":"peer-a","blocks":12}}
+{"cmd":"seed","tag":"stat","data":{"uploaded":128,"downloaded":64}}
+{"cmd":"seed","tag":"peer-drop","data":{"peer":"peer-a"}}

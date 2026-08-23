@@ -1,0 +1,3 @@
+{"cmd":"stage","tag":"staging","data":{"name":"example-workspace","key":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","link":"pear://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","verlink":"pear://0.42.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbby","current":42,"dir":"/tmp/example-workspace"}}
+{"cmd":"stage","tag":"dry"}
+{"cmd":"stage","tag":"error","data":{"success":false,"code":"ERR_OPERATION_FAILED","message":"Destination must be writable"}}

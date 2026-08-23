@@ -1,0 +1,8 @@
+"use strict";
+const fs=require("node:fs");const path=require("node:path");const {spawn}=require("node:child_process");
+const candidates=process.platform==="darwin"?["out/mac-arm64/Eopyrus.app/Contents/MacOS/Eopyrus","out/mac/Eopyrus.app/Contents/MacOS/Eopyrus"]:process.platform==="win32"?["out/win-unpacked/Eopyrus.exe","out/win-arm64-unpacked/Eopyrus.exe"]:["out/linux-unpacked/Eopyrus","out/linux-arm64-unpacked/Eopyrus"];
+const executable=candidates.map(value=>path.resolve(value)).find(value=>fs.existsSync(value));if(!executable)throw new Error("Packaged executable is missing");
+const child=spawn(executable,[],{shell:false,windowsHide:true,stdio:["ignore","pipe","pipe"],env:{...process.env,PYRUS_SMOKE:"1",PYRUS_SMOKE_CONTAINMENT:process.platform==="win32"?"1":"0",ELECTRON_ENABLE_LOGGING:"1"}});let output="";let ready=false;let stopping=false;
+function stop(){if(stopping)return;stopping=true;try{child.kill("SIGTERM");}catch{}}
+function receive(chunk){output+=chunk;if(output.length>256*1024)output=output.slice(-256*1024);if(output.includes("PYRUS_SMOKE_READY"))ready=true;}
+child.stdout.on("data",receive);child.stderr.on("data",receive);child.once("error",error=>{console.error(error.message);process.exit(1);});child.once("close",()=>{if(!ready||/Unable to load preload|Uncaught|could not initialize/iu.test(output)){console.error(output||"Packaged app exited before renderer readiness");process.exit(1);}console.log("Packaged renderer and process-containment smoke test passed");process.exit(0);});setTimeout(stop,15000).unref();setTimeout(()=>{console.error(output||"Packaged smoke test exceeded hard shutdown deadline");process.exit(1);},25000);

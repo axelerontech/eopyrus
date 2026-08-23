@@ -1,0 +1,8 @@
+{"cmd":"provision","tag":"syncing","data":{"type":"metadata"}}
+{"cmd":"provision","tag":"synced","data":{"type":"metadata"}}
+{"cmd":"provision","tag":"diffing"}
+{"cmd":"provision","tag":"byte-diff","data":{"type":1,"sizes":[41],"message":"/index.js"}}
+{"cmd":"provision","tag":"byte-diff","data":{"type":1,"sizes":[73],"message":"/package.json"}}
+{"cmd":"provision","tag":"diffed","data":{"changes":2,"semver":"1.0.0","source":{"core":{"id":"555555555555555555555555555555555555555555555555555y","length":3,"hash":"ttttttttttttttttttttttttttttttttttttttttttttttttttty"},"blobs":{"id":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy","length":4,"hash":"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqy"}},"target":{"core":{"id":"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwy","length":0,"hash":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhy"},"blobs":{"id":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeey","length":0,"hash":"hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhy"}}}}
+{"cmd":"provision","tag":"dry"}
+{"cmd":"provision","tag":"final","data":{"success":true}}

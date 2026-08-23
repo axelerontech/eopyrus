@@ -1,0 +1,145 @@
+name: Pear Multi-Platform Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      upgrade_key:
+        description: Optional pear://<key> to stamp into package.json#upgrade before packaging
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build-darwin:
+    name: Build macOS (arm64 + x64)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.14.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Stamp pear:// upgrade link if provided
+        if: inputs.upgrade_key != ''
+        env:
+          UPGRADE_KEY: ${{ inputs.upgrade_key }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.upgrade = process.env.UPGRADE_KEY;
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+      - name: Build darwin-arm64 and darwin-x64 bundles
+        run: node scripts/pear-build.js --stage-only --targets=darwin-arm64,darwin-x64 --stage-dir=pear-stage
+      - name: Archive macOS stage preserving symlinks
+        run: tar -czf darwin-stage.tar.gz -C pear-stage .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pear-stage-darwin
+          path: darwin-stage.tar.gz
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux AppImages (x64 + arm64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.14.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Stamp pear:// upgrade link if provided
+        if: inputs.upgrade_key != ''
+        env:
+          UPGRADE_KEY: ${{ inputs.upgrade_key }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.upgrade = process.env.UPGRADE_KEY;
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+      - name: Build linux-x64 and linux-arm64 AppImages
+        run: node scripts/pear-build.js --stage-only --targets=linux-x64,linux-arm64 --stage-dir=pear-stage
+      - name: Verify Eopyrus.desktop inside linux-x64 AppImage (required by pear install)
+        run: |
+          mkdir -p /tmp/verify-appimage
+          (cd /tmp/verify-appimage && "$GITHUB_WORKSPACE/pear-stage/linux-x64/Eopyrus.AppImage" --appimage-extract Eopyrus.desktop)
+          test -f /tmp/verify-appimage/squashfs-root/Eopyrus.desktop
+          rm -rf /tmp/verify-appimage
+      - name: Archive Linux stage preserving executable bits
+        run: tar -czf linux-stage.tar.gz -C pear-stage .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pear-stage-linux
+          path: linux-stage.tar.gz
+          if-no-files-found: error
+
+  build-windows-installer:
+    name: Build Windows Installer (temporary unsigned NSIS workaround)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.14.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build unsigned Windows NSIS installer
+        run: npm run make
+      - run: npm run verify:checksums
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eopyrus-windows-x64-nsis
+          path: |
+            out/*.exe
+            out/SHA256SUMS
+          if-no-files-found: error
+
+  assemble-pear-deployment:
+    name: Assemble Multi-Platform Pear Deployment
+    needs: [build-darwin, build-linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.14.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: pear-stage-*
+          path: downloaded-stages
+      - name: Stamp pear:// upgrade link if provided
+        if: inputs.upgrade_key != ''
+        env:
+          UPGRADE_KEY: ${{ inputs.upgrade_key }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.upgrade = process.env.UPGRADE_KEY;
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+      - name: Extract and assemble unified pear:// deployment directory
+        run: |
+          mkdir -p combined-stage
+          tar -xzf downloaded-stages/pear-stage-darwin/darwin-stage.tar.gz -C combined-stage
+          tar -xzf downloaded-stages/pear-stage-linux/linux-stage.tar.gz -C combined-stage
+          VERSION=$(node -p "require('./package.json').version")
+          DEPLOY_DIR="$PWD/eopyrus-deployment-v${VERSION}"
+          node scripts/pear-build.js --assemble=combined-stage --target="$DEPLOY_DIR"
+          tar -czf "eopyrus-deployment-v${VERSION}.tar.gz" -C "$(dirname "$DEPLOY_DIR")" "$(basename "$DEPLOY_DIR")"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eopyrus-pear-deployment
+          path: eopyrus-deployment-v*.tar.gz
+          if-no-files-found: error

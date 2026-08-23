@@ -1,0 +1,8 @@
+{"cmd":"stage","tag":"staging","data":{"name":"pyrus-integration-fixture","key":"555555555555555555555555555555555555555555555555555y","link":"pear://555555555555555555555555555555555555555555555555555y","verlink":"pear://0.0.555555555555555555555555555555555555555555555555555y","current":1,"dir":"/tmp/pyrus-integration-fixture"}}
+{"cmd":"stage","tag":"dry"}
+{"cmd":"stage","tag":"byte-diff","data":{"type":1,"sizes":[41],"message":"/index.js"}}
+{"cmd":"stage","tag":"byte-diff","data":{"type":1,"sizes":[73],"message":"/package.json"}}
+{"cmd":"stage","tag":"summary","data":{"files":2,"add":2,"remove":0,"change":0,"length":0,"byteLength":0,"blobs":{"length":0,"fork":0,"byteLength":0}}}
+{"cmd":"stage","tag":"skipping","data":{"reason":"dry-run","success":true}}
+{"cmd":"stage","tag":"complete","data":{"dryRun":true}}
+{"cmd":"stage","tag":"final","data":{"success":true}}

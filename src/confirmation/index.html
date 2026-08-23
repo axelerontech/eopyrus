@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Confirm Destructive Action</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="confirm-shell">
+      <div class="badge">Destructive Action</div>
+      <h1 id="title">Confirm action</h1>
+      <pre id="scope" class="scope-box"></pre>
+      <form id="form" class="confirm-form">
+        <label for="input" class="prompt-label">
+          Type <code id="phrase"></code> to confirm:
+        </label>
+        <input
+          id="input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          disabled
+          placeholder="Type exact phrase…"
+        />
+        <p id="error" class="error-text" hidden></p>
+        <div class="actions">
+          <button id="cancel" type="button" class="btn-secondary">Cancel</button>
+          <button id="confirm" type="submit" class="btn-danger" disabled>Confirm</button>
+        </div>
+      </form>
+    </main>
+    <script src="./confirmation.js"></script>
+  </body>
+</html>

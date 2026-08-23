@@ -1,0 +1,3 @@
+{"cmd":"multisig","tag":"progress","data":{"received":1,"required":2}}
+{"cmd":"multisig","tag":"verified","data":{"received":2,"required":2}}
+{"cmd":"multisig","tag":"final","data":{"success":true}}
