@@ -50,6 +50,12 @@
     "directories": {
       "output": "out"
     },
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
     "files": [
       "dist/renderer/**/*",
       "src/main/**/*",

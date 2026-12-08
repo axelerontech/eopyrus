@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
-const { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, session, shell } = require("electron");
+const { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeImage, session, shell } = require("electron");
 const { IPC } = require("../shared/ipc-contracts");
 const { LIMITS } = require("../shared/contracts");
 const { ProcessManager } = require("./process-manager");
@@ -20,6 +20,13 @@ const allowDevTools = process.env.PYRUS_DEVTOOLS === "1";
 
 const rendererFile = path.resolve(__dirname, "../../dist/renderer/index.html");
 const rendererUrl = pathToFileURL(rendererFile);
+const appIconCandidates = [
+  path.resolve(__dirname, "../../build/icon.png"),
+  process.resourcesPath ? path.join(process.resourcesPath, "icon.png") : null,
+].filter(Boolean);
+const appIconPath = appIconCandidates.find((candidate) => fs.existsSync(candidate)) || null;
+
+app.setName("Eopyrus");
 
 let mainWindow = null;
 let cleanupStarted = false;
@@ -172,6 +179,7 @@ async function stopAllAndQuit() {
 function createWindow() {
   const window = new BrowserWindow({
     title: demoMode ? "Eopyrus · Eye of Pyrus (Demo)" : "Eopyrus · Eye of Pyrus",
+    icon: appIconPath || undefined,
     width: 1240,
     height: 820,
     minWidth: 880,
@@ -313,6 +321,10 @@ if (hasSingleInstanceLock) {
       });
 
       installApplicationMenu();
+      if (process.platform === "darwin" && app.dock && appIconPath) {
+        const dockIcon = nativeImage.createFromPath(appIconPath);
+        if (!dockIcon.isEmpty()) app.dock.setIcon(dockIcon);
+      }
       mainWindow = createWindow();
 
       app.on("activate", () => {
