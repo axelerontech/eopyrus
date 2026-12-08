@@ -1,10 +1,13 @@
 name: Pear Multi-Platform Release
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       upgrade_key:
-        description: Optional pear://<key> to stamp into package.json#upgrade before packaging
+        description: Optional pear://<key> override for package.json#upgrade before packaging
         required: false
         default: ""
 
@@ -24,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Stamp pear:// upgrade link if provided
-        if: inputs.upgrade_key != ''
+        if: github.event_name == 'workflow_dispatch' && inputs.upgrade_key != ''
         env:
           UPGRADE_KEY: ${{ inputs.upgrade_key }}
         run: |
@@ -36,12 +39,22 @@ jobs:
           '
       - name: Build darwin-arm64 and darwin-x64 bundles
         run: node scripts/pear-build.js --stage-only --targets=darwin-arm64,darwin-x64 --stage-dir=pear-stage
-      - name: Archive macOS stage preserving symlinks
-        run: tar -czf darwin-stage.tar.gz -C pear-stage .
+      - name: Archive macOS stage and GitHub Release zips preserving symlinks
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          tar -czf darwin-stage.tar.gz -C pear-stage .
+          mkdir -p darwin-release-zips
+          ditto -c -k --keepParent "pear-stage/darwin-arm64/Eopyrus.app" "darwin-release-zips/Eopyrus-${VERSION}-darwin-arm64.zip"
+          ditto -c -k --keepParent "pear-stage/darwin-x64/Eopyrus.app" "darwin-release-zips/Eopyrus-${VERSION}-darwin-x64.zip"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pear-stage-darwin
           path: darwin-stage.tar.gz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-assets-darwin
+          path: darwin-release-zips/*.zip
           if-no-files-found: error
 
   build-linux:
@@ -56,7 +69,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Stamp pear:// upgrade link if provided
-        if: inputs.upgrade_key != ''
+        if: github.event_name == 'workflow_dispatch' && inputs.upgrade_key != ''
         env:
           UPGRADE_KEY: ${{ inputs.upgrade_key }}
         run: |
@@ -105,8 +118,8 @@ jobs:
           if-no-files-found: error
 
   assemble-pear-deployment:
-    name: Assemble Multi-Platform Pear Deployment
-    needs: [build-darwin, build-linux]
+    name: Assemble Pear Deployment & Release Assets
+    needs: [build-darwin, build-linux, build-windows-installer]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -118,8 +131,16 @@ jobs:
         with:
           pattern: pear-stage-*
           path: downloaded-stages
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-assets-darwin
+          path: downloaded-darwin-zips
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: eopyrus-windows-x64-nsis
+          path: downloaded-windows
       - name: Stamp pear:// upgrade link if provided
-        if: inputs.upgrade_key != ''
+        if: github.event_name == 'workflow_dispatch' && inputs.upgrade_key != ''
         env:
           UPGRADE_KEY: ${{ inputs.upgrade_key }}
         run: |
@@ -129,17 +150,95 @@ jobs:
             pkg.upgrade = process.env.UPGRADE_KEY;
             fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
           '
-      - name: Extract and assemble unified pear:// deployment directory
+      - name: Extract, assemble unified pear:// deployment, and collect release assets
         run: |
-          mkdir -p combined-stage
+          set -euo pipefail
+          mkdir -p combined-stage release-assets
           tar -xzf downloaded-stages/pear-stage-darwin/darwin-stage.tar.gz -C combined-stage
           tar -xzf downloaded-stages/pear-stage-linux/linux-stage.tar.gz -C combined-stage
+
           VERSION=$(node -p "require('./package.json').version")
           DEPLOY_DIR="$PWD/eopyrus-deployment-v${VERSION}"
           node scripts/pear-build.js --assemble=combined-stage --target="$DEPLOY_DIR"
-          tar -czf "eopyrus-deployment-v${VERSION}.tar.gz" -C "$(dirname "$DEPLOY_DIR")" "$(basename "$DEPLOY_DIR")"
+          tar -czf "release-assets/eopyrus-deployment-v${VERSION}.tar.gz" -C "$(dirname "$DEPLOY_DIR")" "$(basename "$DEPLOY_DIR")"
+
+          cp downloaded-darwin-zips/*.zip release-assets/
+          cp combined-stage/linux-x64/Eopyrus.AppImage "release-assets/Eopyrus-${VERSION}-linux-x64.AppImage"
+          cp combined-stage/linux-arm64/Eopyrus.AppImage "release-assets/Eopyrus-${VERSION}-linux-arm64.AppImage"
+          cp downloaded-windows/*.exe release-assets/
+
+          (cd release-assets && sha256sum Eopyrus-* eopyrus-deployment-* > SHA256SUMS)
+          ls -lh release-assets
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: eopyrus-pear-deployment
-          path: eopyrus-deployment-v*.tar.gz
+          path: release-assets/eopyrus-deployment-v*.tar.gz
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eopyrus-release-assets
+          path: release-assets/*
+          if-no-files-found: error
+
+  publish-github-release:
+    name: Publish GitHub Release
+    needs: [assemble-pear-deployment]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.14.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: eopyrus-release-assets
+          path: release-assets
+      - name: Build release notes from CHANGELOG.md
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const tag = process.env.TAG || "";
+            const ver = tag.replace(/^v/, "");
+            let section = "";
+            if (fs.existsSync("CHANGELOG.md")) {
+              const md = fs.readFileSync("CHANGELOG.md", "utf8");
+              const escaped = ver.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              const match = md.match(new RegExp(`^##\\s+${escaped}\\s*\\n([\\s\\S]*?)(?=^##\\s+|$(?!\\n))`, "m"));
+              if (match) section = match[1].trim();
+            }
+            const lines = [];
+            if (pkg.upgrade && pkg.upgrade.startsWith("pear://")) {
+              lines.push("### Install via Pear (macOS & Linux)", "", "```sh", `pear install ${pkg.upgrade}`, "```", "");
+            }
+            if (section) {
+              lines.push("### Changes", "", section, "");
+            }
+            lines.push("### Assets", "- **macOS (`arm64` / `x64`):** `.zip` archives (`Eopyrus.app`, unsigned preview)", "- **Linux (`x64` / `arm64`):** static FUSE3 `.AppImage` (no `libfuse2` required)", "- **Windows (`x64`):** temporary unsigned NSIS `.exe` installer", "- **Pear deployment bundle:** `eopyrus-deployment-v*.tar.gz`", "- **Checksums:** `SHA256SUMS`");
+            fs.writeFileSync("release-notes.md", lines.join("\n") + "\n");
+          '
+      - name: Create or update GitHub Release for tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          PRERELEASE_FLAG=""
+          if [[ "$TAG" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "Eopyrus $TAG" \
+              --notes-file release-notes.md \
+              $PRERELEASE_FLAG
+          fi
