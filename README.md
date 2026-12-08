@@ -88,14 +88,17 @@ npm run check    # Run static security scanner
 npm run smoke    # Headless Electron renderer-ready smoke test
 ```
 
-### Building Pear deployment bundles
+### Building, staging, and seeding Pear deployment bundles
 
 ```sh
-npm run pear:build       # Host platforms (macOS: darwin-arm64 + darwin-x64; Linux: linux-x64 + linux-arm64)
-npm run pear:build:all   # On macOS with Colima or Docker Desktop running: builds all 4 macOS + Linux targets
+npm run pear:build               # Host platforms (macOS: darwin-arm64 + darwin-x64; Linux: linux-x64 + linux-arm64)
+npm run pear:build:all           # On macOS with Colima or Docker Desktop running: builds all 4 macOS + Linux targets
+npm run pear:stage -- --dry-run  # Preview staging diff before publishing
+npm run pear:stage               # Stage .pear-deployment/v<version> onto package.json#upgrade
+npm run pear:seed                # Seed package.json#upgrade over Hyperswarm
 ```
 
-Deployment bundles are written outside the repository (`../eopyrus-deployment-v<version>`) so staging never self-inflates. Multi-platform builds can also be triggered in GitHub Actions via **Pear Multi-Platform Release** (`.github/workflows/pear-release.yml`).
+Deployment bundles are written to the gitignored `.pear-deployment/v<version>` directory (excluded from Electron ASAR packaging and project scans so staging never self-inflates). Multi-platform releases are also automated on `v*` tags via **Pear Multi-Platform Release** (`.github/workflows/pear-release.yml`).
 
 ### PR guidelines
 

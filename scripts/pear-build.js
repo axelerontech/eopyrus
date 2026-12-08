@@ -4,8 +4,9 @@
  * Multi-platform Pear deployment builder for Eopyrus (Eye of Pyrus).
  *
  * Builds unsigned desktop bundles with `electron-builder` (never touching OS
- * signing credentials) and assembles an external sibling Pear deployment folder
- * (`../eopyrus-deployment-v<version>`) ready for `pear stage` & `pear seed`.
+ * signing credentials) and assembles a self-contained, gitignored Pear
+ * deployment folder (`.pear-deployment/v<version>`) ready for `npm run pear:stage`
+ * and `npm run pear:seed`.
  *
  * Usage:
  *   node scripts/pear-build.js
@@ -262,15 +263,15 @@ async function assembleDeployment(stageDir, targetDir) {
   console.log(`[pear:build] Deployment folder ready at: ${targetDir}`);
   console.log(`[pear:build] Included targets: ${staged.map((s) => s.host).join(", ")}`);
   console.log("Next steps to publish over pear://:");
-  console.log("  1. pear touch");
-  console.log(`  2. pear stage pear://<key> "${targetDir}"`);
-  console.log("  3. pear seed pear://<key>");
+  console.log("  npm run pear:stage -- --dry-run   # preview changes");
+  console.log("  npm run pear:stage                # stage onto package.json#upgrade");
+  console.log("  npm run pear:seed                 # seed over Hyperswarm");
 }
 
 async function main() {
   const opts = parseCliArgs(process.argv.slice(2));
-  // Keep deployment folder OUTSIDE the repo to prevent recursive self-inflation.
-  const targetDir = opts.targetDir || path.resolve(ROOT, "..", `${pkg.name}-deployment-v${pkg.version}`);
+  // Self-contained inside gitignored `.pear-deployment/` (excluded from build.files & security scan).
+  const targetDir = opts.targetDir || path.join(ROOT, ".pear-deployment", `v${pkg.version}`);
 
   if (opts.assembleDir) {
     await assembleDeployment(opts.assembleDir, targetDir);

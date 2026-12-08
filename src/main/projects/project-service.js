@@ -16,7 +16,7 @@ const DISCOVERY_LIMITS = Object.freeze({
   MAX_HASH_TOTAL_BYTES: 512 * 1024 * 1024,
 });
 
-const IGNORED_SCAN_DIRS = /^(?:node_modules|\.git|\.hg|\.svn|\.next|\.cache|coverage|\.pi-worktrees)$/u;
+const IGNORED_SCAN_DIRS = /^(?:node_modules|\.git|\.hg|\.svn|\.next|\.cache|coverage|\.pi-worktrees|\.pear-deployment)$/u;
 const ECOSYSTEM_PACKAGES = Object.freeze([
   "pear-electron",
   "pear-bare",

@@ -7,6 +7,7 @@ const PROJECT_ROOT = path.resolve(__dirname, "..");
 const SCANNED_EXTENSIONS = new Set([".cjs", ".htm", ".html", ".js", ".jsx", ".mjs"]);
 const IGNORED_DIRECTORIES = new Set([
   ".git",
+  ".pear-deployment",
   ".pi-worktrees",
   "coverage",
   "dist",

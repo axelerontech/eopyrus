@@ -430,10 +430,14 @@ async function smokeWindowsContainment() {
     };
     cancelWhenContained();
 
-    child.once("error", () => finish(false));
+    child.once("error", (error) => {
+      console.error("Windows containment smoke spawn error:", error && error.message ? error.message : error);
+      finish(false);
+    });
     child.once("close", async () => {
       const targetPid = child.pyrusTargetPid || child.pid;
       if (!validPid(targetPid)) {
+        console.error("Windows containment smoke failed: invalid target PID", targetPid);
         finish(false);
         return;
       }
@@ -447,7 +451,16 @@ async function smokeWindowsContainment() {
           targetStopped = true;
         }
       }
-      finish(Boolean(child.pyrusWindowsJob && child.pyrusWindowsJob.closed && targetStopped));
+      const ok = Boolean(child.pyrusWindowsJob && child.pyrusWindowsJob.closed && targetStopped);
+      if (!ok) {
+        console.error("Windows containment smoke assertion failed:", {
+          hasJob: Boolean(child.pyrusWindowsJob),
+          jobClosed: Boolean(child.pyrusWindowsJob && child.pyrusWindowsJob.closed),
+          targetStopped,
+          targetPid,
+        });
+      }
+      finish(ok);
     });
   });
 }
