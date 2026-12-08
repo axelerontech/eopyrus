@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed Eopyrus app icon to a true transparent-corner 1024×1024 macOS HIG squircle PNG (removing opaque black edges on Dock and Linux launchers).
+- Added user-focused `README.md` with Pear P2P install, platform matrix, workspace guide, and security overview.
+- Automated multi-platform GitHub Release publishing (`darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`, temporary Windows NSIS `.exe`, Pear deployment bundle, and `SHA256SUMS`) on `v*` tag pushes.
+
 ## 0.1.1
 
 - Renamed Pyrus to **Eopyrus** (Eye of Pyrus) with custom 512×512 app icon across Dock, window, macOS `.icns`, and Linux hicolor launchers.
