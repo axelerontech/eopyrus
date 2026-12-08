@@ -41,6 +41,7 @@
   "build": {
     "appId": "tech.axeleron.eopyrus",
     "productName": "Eopyrus",
+    "publish": null,
     "asar": true,
     "asarUnpack": [
       "src/workers/**",

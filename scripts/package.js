@@ -16,6 +16,8 @@ const CREDENTIAL_VARIABLES = Object.freeze([
   "CSC_KEY_PASSWORD",
   "CSC_LINK",
   "CSC_NAME",
+  "GH_TOKEN",
+  "GITHUB_TOKEN",
   "WIN_CSC_KEY_PASSWORD",
   "WIN_CSC_LINK",
 ]);
@@ -28,7 +30,11 @@ environment.CSC_IDENTITY_AUTO_DISCOVERY = "false";
 fileSystem.rmSync(path.resolve("out"), { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
 
 const builderCli = require.resolve("electron-builder/cli.js");
-const child = spawn(process.execPath, [builderCli, ...process.argv.slice(2)], {
+const builderArgs = process.argv.slice(2);
+if (!builderArgs.includes("--publish") && !builderArgs.includes("-p")) {
+  builderArgs.push("--publish", "never");
+}
+const child = spawn(process.execPath, [builderCli, ...builderArgs], {
   env: environment,
   shell: false,
   stdio: "inherit",

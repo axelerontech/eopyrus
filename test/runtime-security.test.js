@@ -83,7 +83,18 @@ test("Windows taskkill path construction rejects relative system roots", () => {
   );
 });
 
-test("waitForClose distinguishes running and exited Windows utility supervisors",async()=>{const running=new EventEmitter();assert.equal(await waitForClose(running,5),false);const exited=new EventEmitter();exited.pyrusExitCode=0;assert.equal(await waitForClose(exited,10),true);});
+test("waitForClose distinguishes running and exited Windows utility supervisors", async () => {
+  const keepAlive = setTimeout(() => {}, 250);
+  try {
+    const running = new EventEmitter();
+    assert.equal(await waitForClose(running, 5), false);
+    const exited = new EventEmitter();
+    exited.pyrusExitCode = 0;
+    assert.equal(await waitForClose(exited, 10), true);
+  } finally {
+    clearTimeout(keepAlive);
+  }
+});
 
 test("process manager preserves injection-shaped input as one argv token", async () => {
   const payload = "value; && $(echo owned) | %COMSPEC%";
