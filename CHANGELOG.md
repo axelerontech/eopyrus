@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Renamed Pyrus to **Eopyrus** (Eye of Pyrus) with custom 512×512 app icon across Dock, window, macOS `.icns`, and Linux hicolor launchers.
+- Enabled P2P OTA self-updates via `pear-runtime` (`pear://5fr3hdtyws4okpz5n9kizawumfzikuzzbr4fbrgwjyuitu7fk3ay`) with live update banner, Runtime Settings status card, and ASAR-unpacked Bare updater worker.
+- Added multi-platform `pear:build` (`darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`), Linux `Eopyrus.desktop` `pear install` support, foreign native prebuild pruning, and multi-platform GitHub Actions release workflow.
+- Added global keyboard shortcuts (`Cmd/Ctrl+1..6`, `Cmd/Ctrl+,`, `Esc`).
+
 ## 0.1.0
 
 - Initial Eopyrus (Eye of Pyrus) desktop seer & Electron-free SDK (`src/sdk/`) for the Pear, Hyper, and Bare ecosystem.
